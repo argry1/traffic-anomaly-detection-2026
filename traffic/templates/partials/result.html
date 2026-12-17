@@ -1,0 +1,87 @@
+
+{% if error %}
+    <div class="error">
+        <strong>ОШИБКА:</strong> {{ error }}
+    </div>
+{% endif %}
+
+{% if result %}
+
+<section class="card">
+    <h2>Результаты анализа</h2>
+
+    <p class="success">АНАЛИЗ УСПЕШНО ЗАВЕРШЁН</p>
+
+    <div class="stats">
+
+        <div class="stat">
+            <p>Всего потоков</p>
+            <strong>{{ result.total_flows }}</strong>
+        </div>
+
+        <div class="stat normal">
+            <p>Нормальный трафик</p>
+            <strong>{{ result.normal }}</strong>
+        </div>
+
+        <div class="stat anomaly">
+            <p>Обнаружено аномалий</p>
+            <strong>{{ result.anomaly }}</strong>
+        </div>
+
+    </div>
+</section>
+
+<section class="card">
+    <h2>Распределение по протоколам</h2>
+
+    <p>Общее количество соединений по каждому протоколу.</p>
+
+    {% if result.dashboard.protocol_stats %}
+        {{ result.dashboard.protocol_stats|json_script:"protocol-data" }}
+
+        <div class="protocol-chart">
+            <canvas id="protocolChart"></canvas>
+        </div>
+    {% else %}
+        <p class="empty-message">Данные о протоколах отсутствуют.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Аномальные соединения</h2>
+
+    <p>Соединения, классифицированные моделью как аномальные. Первые 100 записей.</p>
+
+    {% if result.dashboard.anomaly_connections %}
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Порт источника</th>
+                    <th>Порт назначения</th>
+                    <th>Протокол</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for conn in result.dashboard.anomaly_connections %}
+                <tr>
+                    <td>{{ conn.src_port }}</td>
+                    <td>{{ conn.dst_port }}</td>
+                    <td>{{ conn.protocol }}</td>
+                    <td class="anomaly-label">АНОМАЛИЯ</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+        <p class="empty-message">Аномальных соединений не обнаружено.</p>
+    {% endif %}
+</section>
+
+{% endif %}

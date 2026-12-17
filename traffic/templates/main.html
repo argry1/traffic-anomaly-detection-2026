@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система обнаружения сетевых аномалий</title>
+
+    <link rel="stylesheet" href="{% static 'traffic/css/upload.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{% static 'traffic/js/upload.js' %}" defer></script>
+</head>
+
+<body>
+
+<header class="header">
+    <h1>СИСТЕМА ОБНАРУЖЕНИЯ СЕТЕВЫХ АНОМАЛИЙ</h1>
+</header>
+
+<main class="container">
+
+    {% include "partials/form.html" %}
+
+    {% include "partials/result.html" %}
+
+</main>
+
+<footer>
+    УЧЕБНЫЙ ПРОЕКТ. © 2026
+    <br>
+    ПРОГНОЗИРОВАНИЕ АНОМАЛИЙ ТРАФИКА ПРЕДПРИЯТИЯ С ПОМОЩЬЮ SCIKIT-LEARN
+</footer>
+
+</body>
+</html>

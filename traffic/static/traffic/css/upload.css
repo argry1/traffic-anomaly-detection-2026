@@ -1,0 +1,284 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #000000;
+    color: #dddddd;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+.header {
+    background: #101a2b;
+    color: #d5dce8;
+    padding: 25px 7%;
+    border-bottom: 2px solid #354761;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: #111111;
+    padding: 24px;
+    margin-bottom: 22px;
+    border: 1px solid #303030;
+    border-radius: 2px;
+}
+
+h2 {
+    margin-top: 0;
+    color: #9aacc5;
+    font-size: 19px;
+    font-weight: bold;
+    border-bottom: 1px solid #333333;
+    padding-bottom: 10px;
+}
+
+p {
+    color: #cccccc;
+    line-height: 1.6;
+}
+
+.upload-area {
+    border: 1px dashed #596b82;
+    padding: 30px 20px;
+    text-align: center;
+    background: #080808;
+}
+
+input[type="file"] {
+    display: block;
+    margin: 22px auto;
+    max-width: 100%;
+    color: #cccccc;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+input[type="file"]::file-selector-button {
+    background: #202a38;
+    color: #d5dce8;
+    border: 1px solid #596b82;
+    padding: 8px 13px;
+    font-family: Arial, Helvetica, sans-serif;
+    cursor: pointer;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: #303d50;
+}
+
+button {
+    display: inline-block;
+    background: #26364c;
+    color: #ffffff;
+    border: 1px solid #536781;
+    border-radius: 2px;
+    padding: 12px 24px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: #354963;
+}
+
+button:active {
+    background: #1c293a;
+}
+
+button:disabled {
+    background: #343a43;
+    color: #b0b0b0;
+    border-color: #555555;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.loading-box {
+    display: none;
+    margin-top: 25px;
+    padding: 22px 15px;
+    border: 1px solid #454545;
+    background: #151515;
+    text-align: center;
+}
+
+.loading-box.active {
+    display: block;
+}
+
+.loader {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 15px;
+    border: 4px solid #333333;
+    border-top: 4px solid #657d9c;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-text {
+    color: #b8c5d6;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.loading-subtext {
+    color: #999999;
+    font-size: 12px;
+    margin-top: 9px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.stat {
+    padding: 20px;
+    background: #080808;
+    border: none;
+    border-left: none;
+}
+
+.stat.normal,
+.stat.anomaly {
+    border: none;
+    border-left: none;
+}
+
+.stat p {
+    color: #aaaaaa;
+    margin-bottom: 10px;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.stat strong {
+    font-size: 27px;
+    color: #aabbd2;
+}
+
+.normal strong,
+.anomaly strong {
+    color: #aabbd2;
+}
+
+.chart-container {
+    max-width: 430px;
+    margin: 25px auto;
+}
+
+.protocol-chart {
+    width: 100%;
+    height: 350px;
+}
+
+.error {
+    background: #260909;
+    color: #ff6868;
+    border: 1px solid #a52b2b;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.success {
+    color: #75a486;
+    font-weight: bold;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #333333;
+    font-size: 13px;
+}
+
+th {
+    background: #202a38;
+    color: #c5d0df;
+    font-weight: bold;
+}
+
+td {
+    color: #dddddd;
+    overflow-wrap: anywhere;
+}
+
+tr:nth-child(even) td {
+    background: #171717;
+}
+
+tr:hover td {
+    background: #222222;
+}
+
+.anomaly-label {
+    color: #e05c5c;
+    font-weight: bold;
+}
+
+.empty-message {
+    color: #999999;
+    text-align: center;
+    padding: 20px;
+}
+
+footer {
+    text-align: center;
+    color: #888888;
+    padding: 22px 20px;
+    border-top: 1px solid #333333;
+    background: #000000;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media (max-width: 650px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    .header h1 {
+        font-size: 19px;
+    }
+}

@@ -1,0 +1,35 @@
+
+<section class="card">
+    <h2>Загрузка сетевого трафика</h2>
+
+    <p>Выберите файл для анализа. Поддерживаемые форматы: PCAP и CSV.</p>
+
+    <div class="upload-area">
+        <form method="POST" enctype="multipart/form-data" id="uploadForm">
+            {% csrf_token %}
+
+            <p>ОЖИДАНИЕ ФАЙЛА ДЛЯ АНАЛИЗА</p>
+
+            <input
+                type="file"
+                name="pcap"
+                id="fileInput"
+                accept=".pcap,.pcapng,.csv"
+                required
+            >
+
+            <button type="submit" id="submitButton">
+                ЗАПУСТИТЬ СКАНИРОВАНИЕ
+            </button>
+
+            <div class="loading-box" id="loadingBox">
+                <div class="loader"></div>
+
+                <div class="loading-text">
+                    ВЫПОЛНЯЕТСЯ АНАЛИЗ СЕТЕВОГО ТРАФИКА...
+                </div>
+            </div>
+
+        </form>
+    </div>
+</section>
