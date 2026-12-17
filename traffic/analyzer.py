@@ -108,12 +108,25 @@ def extract_cicflowmeter_features(pcap_path: str) -> pd.DataFrame:
     with tempfile.TemporaryDirectory() as temp_dir:
         csv_path = os.path.join(temp_dir, "flows.csv")
 
-        subprocess.run(
-            ["cicflowmeter", "-f", pcap_path, "-c", csv_path],
-            check=True,
-            capture_output=True,
-            text=True
-        )
+        try:
+            subprocess.run(
+                ["cicflowmeter", "-f", pcap_path, "-c", csv_path],
+                check=True,
+                capture_output=True,
+                text=True
+            )
+        except subprocess.CalledProcessError as e:
+            details = (e.stderr or e.stdout or "").strip()
+
+            logger.error(
+                "CICFlowMeter завершился с кодом %s: %s",
+                e.returncode,
+                details
+            )
+
+            raise RuntimeError(
+                f"CICFlowMeter: {details or f'ошибка, код {e.returncode}'}"
+            ) from e
 
         if not os.path.exists(csv_path) or os.path.getsize(csv_path) == 0:
             return pd.DataFrame()
