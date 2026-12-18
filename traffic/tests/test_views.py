@@ -2,9 +2,9 @@ import os
 import tempfile
 from unittest.mock import patch
 
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
-from django.core.files.uploadedfile import SimpleUploadedFile
 
 
 class UploadTrafficFileTests(TestCase):

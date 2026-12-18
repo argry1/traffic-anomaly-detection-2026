@@ -1,10 +1,10 @@
+import logging
 import os
 import uuid
-import logging
 
 from django.conf import settings
-from django.shortcuts import render
 from django.core.files.uploadedfile import UploadedFile
+from django.shortcuts import render
 
 from .analyzer import analyze_file
 
@@ -48,8 +48,7 @@ def upload_traffic_file(request):
 
         try:
             with open(file_path, "wb+") as f:
-                for chunk in uploaded_file.chunks():
-                    f.write(chunk)
+                f.writelines(uploaded_file.chunks())
 
             result = analyze_file(file_path)
 

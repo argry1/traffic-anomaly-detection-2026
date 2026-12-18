@@ -1,20 +1,15 @@
-import os
-import re
 import ipaddress
 import logging
+import os
+import re
 import subprocess
 import tempfile
-
-import pandas as pd
-import joblib
-
-from scapy.all import (
-    rdpcap, TCP, ICMP, IP, IPv6,
-    ICMPv6EchoRequest
-)
 from collections import Counter
-from django.conf import settings
 
+import joblib
+import pandas as pd
+from django.conf import settings
+from scapy.all import ICMP, IP, TCP, ICMPv6EchoRequest, IPv6, rdpcap
 
 logger = logging.getLogger(__name__)
 
@@ -596,7 +591,7 @@ def analyze_pcap(pcap_path: str) -> dict:
         anomaly = int(cnt.get(1, 0))
 
         return {
-            "total_flows": int(len(df_final)),
+            "total_flows": len(df_final),
             "normal": normal,
             "anomaly": anomaly,
             "dashboard": dashboard,
@@ -647,7 +642,7 @@ def analyze_csv(csv_path: str) -> dict:
         anomaly = int(cnt.get(1, 0))
 
         return {
-            "total_flows": int(len(df_final)),
+            "total_flows": len(df_final),
             "normal": normal,
             "anomaly": anomaly,
             "dashboard": dashboard,
